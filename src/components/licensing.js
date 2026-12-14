@@ -34,3 +34,33 @@ export function licensingError({ allRemaining, chosen }) {
   }
   return null;
 }
+
+// Property modules (2026-12-14): dashboard switches + mobile app switches of one property.
+export function normalizePropertyModules(raw) {
+  const mods = pick(raw, 'Modules', 'modules') || [];
+  const mobile = pick(raw, 'Mobile', 'mobile') || [];
+  return {
+    switchesReady: pick(raw, 'SwitchesReady', 'switchesReady') !== false,
+    mobileReady: pick(raw, 'MobileReady', 'mobileReady') !== false,
+    modules: mods.map((m) => ({
+      key: pick(m, 'ModuleKey', 'moduleKey') || '',
+      name: pick(m, 'ModuleName', 'moduleName') || '',
+      licensed: Boolean(pick(m, 'Licensed', 'licensed')),
+      enabled: Boolean(pick(m, 'Enabled', 'enabled')),
+      alwaysOn: Boolean(pick(m, 'AlwaysOn', 'alwaysOn')),
+    })),
+    mobile: mobile.map((m) => ({
+      key: pick(m, 'Module', 'module') || '',
+      name: pick(m, 'Label', 'label') || '',
+      enabled: Boolean(pick(m, 'Enabled', 'enabled')),
+    })),
+  };
+}
+
+// What to send: only modules that can change (always-on ones are left out).
+export function propertyModulesPayload(state) {
+  return {
+    modules: state.switchesReady ? state.modules.filter((m) => !m.alwaysOn).map((m) => ({ ModuleKey: m.key, Enabled: m.enabled })) : [],
+    mobile: state.mobileReady ? Object.fromEntries(state.mobile.map((m) => [m.key, m.enabled])) : {},
+  };
+}

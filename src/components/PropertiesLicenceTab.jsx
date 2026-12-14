@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Building2, ShieldAlert, RefreshCw, Save, CheckCircle2, Lock } from 'lucide-react';
 import { api } from '../api/client';
 import { licensingError, normalizeLicensing, ownedByOther } from './licensing';
+import PropertyModulesCard from './PropertyModulesCard';
 
 // Tab 4 (2026-12-12): which properties of a company database belong to a client, and whether its licence is enforced.
 // Modules and dates are set in "Paid Subscriptions"; this tab decides WHERE they apply and WHETHER they apply.
@@ -66,6 +67,9 @@ export default function PropertiesLicenceTab({ showToast }) {
   const client = useMemo(() => clients.find((c) => Number(c.propertyId ?? c.PropertyId) === clientId), [clients, clientId]);
   const paid = client?.paidModules || client?.PaidModules || [];
   const notLicensed = client?.inactiveModules || client?.InactiveModules || [];
+
+  // The client's own properties (as saved): the module switches below are set per property.
+  const clientProperties = useMemo(() => (lic?.properties || []).filter((p) => (lic.allRemaining ? !ownedByOther(p, clientId) : p.assigned)), [lic, clientId]);
 
   const toggle = (id) => setChosen((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
@@ -179,6 +183,8 @@ export default function PropertiesLicenceTab({ showToast }) {
             <button type="button" style={btn(false, busy)} disabled={busy} onClick={syncNow}><RefreshCw size={16} /> Copy licences now</button>
           </div>
         </div>
+
+        {lic?.ready && <PropertyModulesCard clientId={clientId} properties={clientProperties} showToast={showToast} />}
       </div>
     </div>
   );

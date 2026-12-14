@@ -450,5 +450,17 @@ export const api = {
 
   async syncLicences() {
     return await request('/api/ClientSubscription/licensing/sync', { method: 'POST' });
+  },
+
+  // 2026-12-14: dashboard modules + mobile app modules of one property of a client.
+  async getPropertyModules(clientId, propertyId) {
+    return await request(`/api/ClientSubscription/modules/${clientId}/${propertyId}`);
+  },
+
+  async savePropertyModules(clientId, propertyId, { modules, mobile }) {
+    return await request(`/api/ClientSubscription/modules/${clientId}/${propertyId}`, {
+      method: 'PUT',
+      body: JSON.stringify({ Modules: modules || [], Mobile: mobile || {} })
+    });
   }
 };
