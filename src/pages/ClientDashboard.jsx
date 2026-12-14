@@ -10,10 +10,11 @@ import Toast from '../components/Toast';
 import SuperAdminTabs from '../components/SuperAdminTabs';
 import PaidSubscriptionsTab from '../components/PaidSubscriptionsTab';
 import TrialsTab from '../components/TrialsTab';
+import PropertiesLicenceTab from '../components/PropertiesLicenceTab';
 import { api } from '../api/client';
 
 export default function ClientDashboard({ user, onLogout }) {
-  const [activeTab, setActiveTab] = useState('clients'); // 'clients' | 'paid' | 'trials'
+  const [activeTab, setActiveTab] = useState('clients'); // 'clients' | 'paid' | 'trials' | 'properties'
   const [clients, setClients] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -221,6 +222,11 @@ export default function ClientDashboard({ user, onLogout }) {
         {/* TAB 3: Client Trials */}
         {activeTab === 'trials' && (
           <TrialsTab showToast={showToast} />
+        )}
+
+        {/* TAB 4: Properties per client + licence enforcement (2026-12-12) */}
+        {activeTab === 'properties' && (
+          <PropertiesLicenceTab showToast={showToast} />
         )}
 
       </main>

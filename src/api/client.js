@@ -432,5 +432,23 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(data)
     });
+  },
+
+  // Tab 4 (2026-12-12): properties per client + licence enforcement (api/ClientSubscription/licensing).
+  // A property belongs to one client per company database; a client with no properties covers all remaining ones.
+  // Enforce OFF = the client keeps every module (no change for its users).
+  async getLicensing(clientId) {
+    return await request(`/api/ClientSubscription/licensing/${clientId}`);
+  },
+
+  async saveLicensing(clientId, { enforce, propertyIds }) {
+    return await request(`/api/ClientSubscription/licensing/${clientId}`, {
+      method: 'PUT',
+      body: JSON.stringify({ Enforce: Boolean(enforce), PropertyIds: Array.isArray(propertyIds) ? propertyIds : [] })
+    });
+  },
+
+  async syncLicences() {
+    return await request('/api/ClientSubscription/licensing/sync', { method: 'POST' });
   }
 };

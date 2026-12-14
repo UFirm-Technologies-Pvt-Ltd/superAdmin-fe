@@ -1,5 +1,5 @@
 import React from 'react';
-import { Database, ShieldCheck, Hourglass } from 'lucide-react';
+import { Database, ShieldCheck, Hourglass, Building2 } from 'lucide-react';
 
 export default function SuperAdminTabs({ activeTab, onTabChange }) {
   const tabs = [
@@ -17,6 +17,11 @@ export default function SuperAdminTabs({ activeTab, onTabChange }) {
       id: 'trials',
       label: 'Trial Management',
       icon: Hourglass
+    },
+    {
+      id: 'properties',
+      label: 'Properties & Licence',
+      icon: Building2
     }
   ];
 
